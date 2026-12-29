@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' version '8.9.2' }
+android {
+ namespace 'win.marzuki.cloud'
+ compileSdk 35
+ defaultConfig { applicationId 'win.marzuki.cloud'; minSdk 29; targetSdk 35; versionCode 2; versionName '0.1.0-alpha.1'; ndk { abiFilters project.hasProperty('captureEmulator') ? 'x86_64' : 'arm64-v8a' } }
+ signingConfigs {
+   if (System.getenv('MC_STORE')) {
+     personal {
+       storeFile file(System.getenv('MC_STORE'))
+       storePassword System.getenv('MC_PASS')
+       keyAlias System.getenv('MC_ALIAS')
+       keyPassword System.getenv('MC_KEY_PASS') ?: System.getenv('MC_PASS')
+     }
+   }
+ }
+ buildTypes { release { signingConfig System.getenv('MC_STORE') ? signingConfigs.personal : null; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'rules.pro' } }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+ implementation 'com.google.android.gms:play-services-auth:21.6.0'
+ implementation 'androidx.work:work-runtime:2.10.1'
+ implementation 'androidx.core:core:1.15.0'
+}
+dependencyLocking { lockAllConfigurations() }
+android.testOptions.unitTests.includeAndroidResources = true
+dependencies {
+ testImplementation 'junit:junit:4.13.2'
+ testImplementation 'org.robolectric:robolectric:4.14.1'
+}
+tasks.withType(Test).configureEach {
+ systemProperty 'robolectric.dependency.repo.url','https://repo.maven.apache.org/maven2'
+ systemProperty 'java.library.path', rootProject.file('target/debug').absolutePath
+ maxHeapSize='900m'
+}

@@ -1,0 +1,12 @@
+uniform float2 bounds;
+uniform float strength;
+half4 main(float2 xy) {
+  float2 p = xy / bounds;
+  float rim = 1.0 - smoothstep(0.0,0.15,p.y);
+  float sheen = pow(max(0.0,1.0-length((p-float2(0.16,-0.35))*float2(1.4,0.85))),2.0);
+  float light = 0.045 * rim + 0.22 * sheen + 0.032 * (1.0-p.y);
+  float grain = (fract(sin(dot(floor(xy),float2(12.9898,78.233)))*4375.5453)-0.5)*0.012;
+  float3 base = mix(float3(0.155,0.164,0.18),float3(0.31,0.302,0.30),p.x*0.4+p.y*0.18);
+  float a = strength + 0.06 * (1.0-p.y);
+  return half4((base+light+grain)*a,a);
+}

@@ -1,0 +1,53 @@
+name: Emulator gallery
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Configure Android build tools
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.3.13750724" >> "$GITHUB_ENV"
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.3.13750724' > /dev/null
+          echo "2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+      - name: Compile a debug APK for the emulator
+        run: |
+          rustup target add x86_64-linux-android
+          source scripts/env.sh
+          export CC_x86_64_linux_android=x86_64-linux-android29-clang
+          export AR_x86_64_linux_android=llvm-ar
+          export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$CC_x86_64_linux_android
+          cargo build --locked --target x86_64-linux-android
+          mkdir -p app/src/main/jniLibs/x86_64
+          cp target/x86_64-linux-android/debug/libmarzuki.so app/src/main/jniLibs/x86_64/
+          ./gradlew --no-daemon -PcaptureEmulator :app:assembleDebug
+      - name: Start a fresh API 34 virtual phone
+        run: |
+          sudo chown "$USER" /dev/kvm
+          sdkmanager 'emulator' 'system-images;android-34;google_apis;x86_64' >/dev/null
+          echo no | avdmanager create avd --force -n gallery --package 'system-images;android-34;google_apis;x86_64' --device pixel_6
+          "$ANDROID_HOME/emulator/emulator" -avd gallery -no-window -no-boot-anim -no-audio -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none >/tmp/emulator.log 2>&1 &
+          timeout 240 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 2; done' || { tail -30 /tmp/emulator.log; exit 1; }
+          adb shell input keyevent 82
+          adb shell wm size 1080x2340
+          adb shell wm density 440
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          sleep 4
+          python3 scripts/capture.py
+      - name: Inspect app crash buffer on failure
+        if: failure()
+        run: adb logcat -b crash -d | tail -60
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: emulator-review
+          path: captures/
+          retention-days: 5
+          if-no-files-found: warn
