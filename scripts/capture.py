@@ -16,7 +16,7 @@ out.mkdir(exist_ok=True)
 
 
 def adb(*args, data=None):
-    return subprocess.check_output(["adb", *map(str, args)], input=data)
+    return subprocess.check_output(["adb", *map(str, args)], input=data, timeout=35)
 
 
 def shell(*args):
@@ -92,7 +92,9 @@ def seed():
     shell("run-as",app,"mkdir","-p","no_backup","shared_prefs")
     for path, payload in [("no_backup/"+db_name, Path("fixture.sqlite").read_bytes()),
                           ("shared_prefs/active.xml", prefs)]:
-        adb("exec-in", "run-as",app,"sh","-c","'cat > "+path+"'",data=payload)
+        Path("payload.bin").write_bytes(payload)
+        adb("push", "payload.bin", "/data/local/tmp/payload.bin")
+        shell(f"cat /data/local/tmp/payload.bin | run-as {app} sh -c 'cat > {path}'")
         assert int(shell("run-as",app,"stat","-c","%s",path)) == len(payload)
 
 
