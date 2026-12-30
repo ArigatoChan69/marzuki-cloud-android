@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="667" viewBox="0 0 1200 667" font-family="system-ui, sans-serif" font-weight="500" fill="#fff4e4">
+<defs>
+<linearGradient id="base" x2="1" y2="1"><stop stop-color="#182830"/><stop offset="1" stop-color="#15191e"/></linearGradient>
+<linearGradient id="glass" x2="0.3" y2="1"><stop stop-color="#ecfdff" stop-opacity=".19"/><stop offset="1" stop-color="#ebfcff" stop-opacity=".035"/></linearGradient>
+<g id="folder"><path d="M0 7Q0 1 6 1H20L27 8H47Q52 8 52 15V34Q52 40 46 40H6Q0 40 0 34Z" fill="#80b9c1" stroke="#b2f8ff" stroke-width="2"/><rect y="13" width="52" height="27" rx="6" fill="#35505d" stroke="#9aeef3" stroke-width="2"/></g>
+</defs>
+<rect width="1200" height="667" rx="28" fill="url(#base)"/>
+<text x="50" y="69" font-size="36" fill="#fff4e4">My Drive   /   Marzuki Cloud   /   2026   /   December</text>
+<path d="M220 94V164M550 232H630M630 143V593M630 143H680M630 233H680M630 323H680M630 413H680M630 503H680M630 593H680" stroke="#82c1ca" stroke-width="3" fill="none"/><rect x="50" y="164" width="500" height="141" fill="url(#glass)" rx="20" stroke="#b3e9f2" stroke-opacity=".32" stroke-width="2"/><text x="90" y="222" font-size="46" fill="#91f5fc">29 December</text><text x="90" y="270" font-size="30" fill="#fff4e4">One link for the day</text><text x="52" y="402" font-size="35" fill="#fff4e4">Six categories</text><text x="52" y="453" font-size="28" fill="#bad0d7">Created together in Drive</text><rect x="680" y="105" width="472" height="76" fill="url(#glass)" rx="20" stroke="#b3e9f2" stroke-opacity=".32" stroke-width="2"/><use href="#folder" x="707" y="122"/><text x="789" y="154" font-size="33" fill="#fff4e4">Camera</text>
+<rect x="680" y="195" width="472" height="76" fill="url(#glass)" rx="20" stroke="#b3e9f2" stroke-opacity=".32" stroke-width="2"/><use href="#folder" x="707" y="212"/><text x="789" y="244" font-size="33" fill="#fff4e4">Screenshots</text>
+<rect x="680" y="285" width="472" height="76" fill="url(#glass)" rx="20" stroke="#b3e9f2" stroke-opacity=".32" stroke-width="2"/><use href="#folder" x="707" y="302"/><text x="789" y="334" font-size="33" fill="#fff4e4">Documents</text>
+<rect x="680" y="375" width="472" height="76" fill="url(#glass)" rx="20" stroke="#b3e9f2" stroke-opacity=".32" stroke-width="2"/><use href="#folder" x="707" y="392"/><text x="789" y="424" font-size="33" fill="#fff4e4">Videos</text>
+<rect x="680" y="465" width="472" height="76" fill="url(#glass)" rx="20" stroke="#b3e9f2" stroke-opacity=".32" stroke-width="2"/><use href="#folder" x="707" y="482"/><text x="789" y="514" font-size="33" fill="#fff4e4">WhatsApp</text>
+<rect x="680" y="555" width="472" height="76" fill="url(#glass)" rx="20" stroke="#b3e9f2" stroke-opacity=".32" stroke-width="2"/><use href="#folder" x="707" y="572"/><text x="789" y="604" font-size="33" fill="#fff4e4">Downloads</text>
+</svg>

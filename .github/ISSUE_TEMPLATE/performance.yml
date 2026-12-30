@@ -1,0 +1,25 @@
+name: Performance issue
+description: Report slow frames, battery use or memory pressure
+body:
+  - type: markdown
+    attributes:
+      value: "Public report. Use invented data. Remove emails, tokens, links, personal images and logs. Report vulnerabilities privately under Security."
+  - type: input
+    id: environment
+    attributes:
+      label: App version and Android version
+      placeholder: "0.1.0-alpha.1 on Android 14"
+    validations:
+      required: true
+  - type: textarea
+    id: detail1
+    attributes:
+      label: "Workload and duration"
+    validations:
+      required: true
+  - type: textarea
+    id: detail2
+    attributes:
+      label: "Device model, power mode and measured results"
+    validations:
+      required: true

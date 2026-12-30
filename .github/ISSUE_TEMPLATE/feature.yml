@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest a change to an existing workflow
+body:
+  - type: markdown
+    attributes:
+      value: "Public report. Use invented data. Remove emails, tokens, links, personal images and logs. Report vulnerabilities privately under Security."
+  - type: input
+    id: environment
+    attributes:
+      label: App version and Android version
+      placeholder: "0.1.0-alpha.1 on Android 14"
+    validations:
+      required: true
+  - type: textarea
+    id: detail1
+    attributes:
+      label: "What are you trying to do?"
+    validations:
+      required: true
+  - type: textarea
+    id: detail2
+    attributes:
+      label: "How should the app behave, including privacy controls?"
+    validations:
+      required: true

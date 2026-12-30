@@ -1,0 +1,25 @@
+name: Google Drive connection
+description: Report a consent or reconnect problem
+body:
+  - type: markdown
+    attributes:
+      value: "Public report. Use invented data. Remove emails, tokens, links, personal images and logs. Report vulnerabilities privately under Security."
+  - type: input
+    id: environment
+    attributes:
+      label: App version and Android version
+      placeholder: "0.1.0-alpha.1 on Android 14"
+    validations:
+      required: true
+  - type: textarea
+    id: detail1
+    attributes:
+      label: "Which step failed? Include the redacted error code only."
+    validations:
+      required: true
+  - type: textarea
+    id: detail2
+    attributes:
+      label: "Official APK or self-build? Is the account a test user?"
+    validations:
+      required: true
