@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'assets/**', '.github/ISSUE_TEMPLATE/**']
+    paths-ignore: ['**.md', 'assets/**', '.github/ISSUE_TEMPLATE/**', '.github/workflows/capture.yml', 'scripts/capture.py', 'scripts/check-docs.py', '.github/workflows/documentation.yml']
   pull_request:
-    paths-ignore: ['**.md', 'assets/**', '.github/ISSUE_TEMPLATE/**']
+    paths-ignore: ['**.md', 'assets/**', '.github/ISSUE_TEMPLATE/**', '.github/workflows/capture.yml', 'scripts/capture.py', 'scripts/check-docs.py', '.github/workflows/documentation.yml']
 permissions:
   contents: read
 concurrency:

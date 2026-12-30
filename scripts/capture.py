@@ -24,7 +24,7 @@ def shell(*args):
 
 
 def snap(name):
-    time.sleep(0.6)
+    time.sleep(1.15)
     (out / (name + ".png")).write_bytes(adb("exec-out", "screencap", "-p"))
 
 
@@ -39,14 +39,29 @@ controls = {}
 replay = False
 
 
+def ui():
+    for attempt in range(5):
+        shell("uiautomator", "dump", "/sdcard/window.xml")
+        root = ET.fromstring(adb("exec-out", "cat", "/sdcard/window.xml"))
+        # A cold Pixel Launcher can time out while a hosted AVD finishes booting.
+        if not any(n.get("text", "").startswith("Pixel Launcher isn") for n in root.iter("node")):
+            return root
+        for node in root.iter("node"):
+            if node.get("text") == "Close app":
+                x, y, r, b = map(int, re.findall(r"\d+", node.get("bounds")))
+                tap((x+r)//2, (y+b)//2, False)
+                time.sleep(2)
+                break
+    raise RuntimeError("Launcher has not settled")
+
+
 def hit(label, long=False):
     if replay:
-        time.sleep(1.65)
+        time.sleep(1.85)
         return tap(*controls[label], long)
     for attempt in range(3):
         time.sleep(0.55)
-        shell("uiautomator", "dump", "/sdcard/window.xml")
-        root = ET.fromstring(adb("exec-out", "cat", "/sdcard/window.xml"))
+        root = ui()
         for n in root.iter("node"):
             if label in (n.get("text"), n.get("content-desc")):
                 x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds")))
@@ -101,7 +116,7 @@ def seed():
 def launch():
     stats = shell("am","start","-W","-n",app+"/.Main")
     print(stats, flush=True)
-    time.sleep(1.7)
+    time.sleep(2.6)
 
 
 def tour(recording=False):
@@ -120,8 +135,11 @@ def tour(recording=False):
         snap("04-files")
     else:
         time.sleep(1.2)
+    time.sleep(0.65)
     shell("input","keyevent","BACK")
     hit("Documents")
+    if not recording:
+        snap("09-documents")
     hit("Survey notes.pdf", long=True)
     time.sleep(1.1)
     hit("Clear")
@@ -146,6 +164,7 @@ if os.environ.get("GITHUB_ACTIONS") != "true" or shell("getprop","ro.kernel.qemu
 if ".sqlite" in shell("run-as",app,"ls","-R","."):
     raise SystemExit("Expected a clean installation")
 launch()
+ui()
 snap("01-welcome")
 hit("Google Cloud setup")
 snap("08-connect")
