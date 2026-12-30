@@ -161,6 +161,25 @@ def tour(recording=False):
 
 if os.environ.get("GITHUB_ACTIONS") != "true" or shell("getprop","ro.kernel.qemu") != "1":
     raise SystemExit("Use a fresh GitHub Actions AVD")
+if os.environ.get("SIGNED_TEST") == "true":
+    # Release APK is not debuggable. Only exercise screens before consent.
+    launch()
+    ui()
+    snap("01-welcome")
+    hit("Google Cloud setup")
+    snap("08-connect")
+    assert any(n.get("text") == "Copy signing SHA-1" for n in ui().iter("node"))
+    for i in range(5):
+        shell("am", "force-stop", app)
+        launch()
+        shell("input", "keyevent", "BACK")
+        time.sleep(1)
+        launch()
+    (out/"foreground.txt").write_text(shell("dumpsys", "meminfo", app))
+    shell("input", "keyevent", "HOME")
+    time.sleep(5)
+    (out/"background.txt").write_text(shell("dumpsys", "meminfo", app))
+    raise SystemExit(0)
 if ".sqlite" in shell("run-as",app,"ls","-R","."):
     raise SystemExit("Expected a clean installation")
 launch()

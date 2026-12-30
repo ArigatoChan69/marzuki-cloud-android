@@ -1,5 +1,11 @@
 name: Emulator gallery
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      signed:
+        description: Test the distributed ARM64 alpha on a compatible AVD instead of loading fixtures
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -19,7 +25,20 @@ jobs:
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.3.13750724' > /dev/null
           echo "2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+      - name: Fetch and verify the published ARM64 alpha
+        if: inputs.signed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNER_SHA256: efc9e259b2d11f1bbb6617c23e7ab7a2743dc3c9fad06eac4c05130d33a83ab8
+        run: |
+          export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
+          apk="MarzukiCloud-v0.1.0-alpha.1-arm64-v8a.apk"
+          gh release download v0.1.0-alpha.1 -p "$apk" -p SHA256SUMS.txt
+          sha256sum "$apk" | diff - SHA256SUMS.txt
+          scripts/verify-apk.sh "$apk" release 0.1.0-alpha.1
+          mv "$apk" signed.apk
       - name: Compile a debug APK for the emulator
+        if: ${{ !inputs.signed }}
         run: |
           rustup target add x86_64-linux-android
           source scripts/env.sh
@@ -51,7 +70,17 @@ jobs:
           adb shell input keyevent 82
           adb shell wm size 900x1950
           adb shell wm density 360
-          adb install app/build/outputs/apk/debug/app-debug.apk
+          if [[ -f signed.apk ]]; then
+            adb shell getprop ro.product.cpu.abilist
+            if ! adb shell getprop ro.product.cpu.abilist | grep -q arm64-v8a; then
+              echo '::warning::ARM64 translation unavailable. Signed APK was not launched.'
+              exit 0
+            fi
+            adb install signed.apk
+            export SIGNED_TEST=true
+          else
+            adb install app/build/outputs/apk/debug/app-debug.apk
+          fi
           sleep 16
           python3 scripts/capture.py
       - name: Inspect app crash buffer on failure
