@@ -32,7 +32,7 @@ This is **one-way backup**. You choose the sources. Your phone keeps the origina
 
 ## Inside the app
 
-Android 14 emulator · x86-64 debug APK built from the alpha source. The account, quota, links and completed history are synthetic. The setup screen shows the emulator’s debug fingerprint. These screens do not establish Google sign-in or upload success.
+The gallery opens with the signed alpha on Android 14. These three screens and the video use the same app source in an emulator debug build. The account, quota, links and completed history are synthetic.
 
 <p align="center">
   <a href="assets/screenshots/02-home.webp"><img width="31%" src="assets/screenshots/thumbs/02-home.webp" alt="Home · See storage and today’s file count."></a>
@@ -112,7 +112,7 @@ The transfer client talks directly to Google Drive over HTTPS. No developer uplo
 
 ## Performance
 
-The signed ARM64 APK is **4,744,390 bytes**. The engine streams file data in 1 MiB chunks. The thumbnail cache limit is 12 MiB, or 4 MiB in reduced memory mode. These are design limits for individual components. [Measurements and device test protocol](docs/PERFORMANCE.md)
+The signed ARM64 APK is **4,744,390 bytes**. The engine streams file data in 1 MiB chunks. The thumbnail cache limit is 12 MiB, or 4 MiB in reduced memory mode. These are design limits for individual components. [APK breakdown, emulator measurements and device test protocol](docs/PERFORMANCE.md)
 
 ## Technology
 

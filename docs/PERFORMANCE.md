@@ -10,8 +10,8 @@ The chart groups stored ZIP entry lengths by path. The native library includes R
 | --- | --- |
 | ARM64 APK, R8 release, version code 2 | 4,744,390 bytes (4.52 MiB) |
 | Installed application size | Not yet measured |
-| Cold and warm startup | Not yet measured |
-| Foreground and background RAM | Not yet measured |
+| Cold and warm startup on a physical phone | Not yet measured |
+| Foreground and background RAM on a physical phone | Not yet measured |
 | Idle CPU | Not yet measured |
 | Frame times and jank | Not yet measured |
 | Large file transfer over a real connection | Not yet measured |
@@ -19,6 +19,24 @@ The chart groups stored ZIP entry lengths by path. The native library includes R
 | Battery consumption | Not yet measured |
 
 The download figure is the signed file length measured with `stat -c %s`. Installation adds Android-managed storage. There are no measurements from a physical phone yet.
+
+## Signed APK on the Android emulator
+
+[Observed run](https://github.com/ArigatoChan69/marzuki-cloud-android/actions/runs/52648696783) · 30 December 2026 · Android 14 (API 34) · Pixel 6 profile at 900 × 1950 and 360 dpi · Google APIs x86-64 image with ARM64 translation and software graphics on a hosted Ubuntu runner. The test installed the published R8 ARM64 APK, version 0.1.0-alpha.1, with no account. Translation and shared host load affect every result. These figures do not predict native ARM phone performance.
+
+| Welcome screen | Five Android TotalTime readings, ms | Median |
+| --- | --- | ---: |
+| Process cold | 2,905 · 2,502 · 2,263 · 2,227 · 2,574 | 2,502 ms |
+| Warm | 1,395 · 1,572 · 1,224 · 1,445 · 1,462 | 1,445 ms |
+
+The first launch after installation took 4,030 ms and is reported separately. The [test script](../scripts/capture.py) then alternated force-stop and launch with Back and relaunch. Android classified each launch as COLD or WARM in `am start -W`. TotalTime measures activity launch, not readiness to transfer files.
+
+| Memory snapshot | Total PSS |
+| --- | ---: |
+| Welcome screen after the last warm start | 52,875 KiB |
+| Five seconds after pressing the system Home button | 58,912 KiB |
+
+PSS (proportional set size) counts private memory and a share of common memory. These single `dumpsys meminfo` readings include translation overhead. They do not measure sustained background use or establish a memory trend.
 
 ## Rust engine on Linux
 

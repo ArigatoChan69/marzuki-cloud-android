@@ -17,6 +17,13 @@ This is a test release. No personal files or real Google tokens were used in aut
 
 The host layout run emitted an Android resource diagnostic, “Invalid ID 0x00000000”, without a failing assertion. It has not been reproduced on Android hardware. The host test draws to a software canvas, so it exercises the fallback material. An earlier run identified a runtime shader crash on software canvases. The renderer now chooses a software-safe gradient at draw time. Visual review also corrected font weights and relative icon subpaths.
 
+## Installed APKs
+
+- [Signed ARM64 alpha](https://github.com/ArigatoChan69/marzuki-cloud-android/actions/runs/52648696783) — verified the release checksum and signer, installed the downloaded APK under ARM translation on Android 14, opened the welcome page and navigated to Google setup. Checked the displayed SHA-1 against the distributed certificate. [Launch and memory readings](PERFORMANCE.md).
+- [Debug emulator](https://github.com/ArigatoChan69/marzuki-cloud-android/actions/runs/52648184217) — exercised the dashboard, date browser, Camera, Documents, long-press selection, completed history, link copy, Settings and return to Home. Used a seeded local database with a reserved example domain. [Screens and video](../assets/screenshots/README.md).
+
+The app sources match the prerelease tag. Neither run authorized a Google account. Real Drive operations remain outside the tested path.
+
 ## Security and privacy review
 
 A fresh publication history excludes local builds, host render captures, test databases, signing material and previous logs. Reviewed hidden files, source, lockfiles, build scripts, test inputs, original history and Android resources. Gitleaks 8.30.1 found only public certificate digests in excluded local signing reports. Rechecked the clean history, expanded APK and native/DEX strings after remapping local source paths. No credentials or private file links were identified. Scanners have limited coverage for binary formats and cannot guarantee absence of secrets.
