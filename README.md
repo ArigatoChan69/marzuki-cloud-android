@@ -21,7 +21,7 @@
 > **Google sign-in is limited.** The distributed app needs Google OAuth registration and an eligible account. Public access and live uploads remain unverified. [Check access first](docs/configuration/README.md) and keep your originals.
 
 <p align="center">
-  <a href="docs/BEGINNER_GUIDE.md">Start here</a> · <a href="#folder-structure">Folders</a> · <a href="docs/configuration/README.md">Connect Drive</a> · <a href="docs/development/BUILD.md">Build</a> · <a href="docs/troubleshooting/README.md">Get help</a>
+  <a href="docs/BEGINNER_GUIDE.md">Start here</a> · <a href="#inside-the-app">Screens</a> · <a href="#folder-structure">Folders</a> · <a href="docs/configuration/README.md">Connect Drive</a> · <a href="docs/development/BUILD.md">Build</a> · <a href="docs/troubleshooting/README.md">Get help</a>
 </p>
 
 ## One folder for each day
@@ -30,7 +30,29 @@ At the end of a site visit, your photos might be in Camera, the roof plan in Dow
 
 This is **one-way backup**. You choose the sources. Your phone keeps the originals. Deleting a local file leaves an already uploaded copy in Drive.
 
-<!-- gallery -->
+## Inside the app
+
+Android 14 emulator · x86-64 debug APK built from the alpha source. The account, quota, links and completed history are synthetic. The setup screen shows the emulator’s debug fingerprint. These screens do not establish Google sign-in or upload success.
+
+<p align="center">
+  <a href="assets/screenshots/02-home.webp"><img width="31%" src="assets/screenshots/thumbs/02-home.webp" alt="Home · See storage and today’s file count."></a>
+  <a href="assets/screenshots/03-day.webp"><img width="31%" src="assets/screenshots/thumbs/03-day.webp" alt="Daily folder · Open the six categories for one date."></a>
+  <a href="assets/screenshots/06-sharing.webp"><img width="31%" src="assets/screenshots/thumbs/06-sharing.webp" alt="Folder link · Review the address and sharing options."></a>
+</p>
+
+<p align="center"><a href="assets/screenshots/02-home.webp">Home</a> · <a href="assets/screenshots/03-day.webp">Daily folder</a> · <a href="assets/screenshots/06-sharing.webp">Folder link</a></p>
+
+<p align="center"><a href="assets/screenshots/README.md"><strong>Explore all nine screens at full resolution</strong></a></p>
+
+## Watch the walkthrough
+
+<p align="center">
+  <a href="https://github.com/ArigatoChan69/marzuki-cloud-android/releases/download/v0.1.0-alpha.1/marzuki-cloud-demo.mp4"><img src="assets/previews/marzuki-cloud-preview.webp" alt="Silent emulator recording of Marzuki Cloud navigating a day of sample files" width="230"></a>
+</p>
+
+Open Camera and Documents, select a file, review Activity, copy a sample link and return from Settings. This is a real screen recording using local test records. It contains no live transfer.
+
+<p align="center"><a href="https://github.com/ArigatoChan69/marzuki-cloud-android/releases/download/v0.1.0-alpha.1/marzuki-cloud-demo.mp4"><strong>Download the 34-second MP4</strong></a> · <a href="assets/previews/marzuki-cloud-thumbnail.webp">Still frame</a> · <a href="docs/development/MEDIA.md">Capture method</a></p>
 
 ## Features
 
