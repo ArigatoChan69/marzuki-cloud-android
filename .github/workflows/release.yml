@@ -1,0 +1,32 @@
+name: Verify release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag
+        required: true
+        default: v0.1.0-alpha.1
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validate distributed files and signing identity
+        env:
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          GH_TOKEN: ${{ github.token }}
+          SIGNER_SHA256: efc9e259b2d11f1bbb6617c23e7ab7a2743dc3c9fad06eac4c05130d33a83ab8
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]] || exit 1
+          apk="MarzukiCloud-$TAG-arm64-v8a.apk"
+          export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
+          gh release download "$TAG" -p "$apk" -p SHA256SUMS.txt
+          sha256sum "$apk" | diff - SHA256SUMS.txt
+          scripts/verify-apk.sh "$apk" release "${TAG#v}"
