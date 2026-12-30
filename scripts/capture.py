@@ -28,7 +28,21 @@ def snap(name):
     (out / (name + ".png")).write_bytes(adb("exec-out", "screencap", "-p"))
 
 
+def tap(x, y, long):
+    if long:
+        shell("input", "swipe", x, y, x, y, 680)
+    else:
+        shell("input", "tap", x, y)
+
+
+controls = {}
+replay = False
+
+
 def hit(label, long=False):
+    if replay:
+        time.sleep(1.65)
+        return tap(*controls[label], long)
     for attempt in range(3):
         time.sleep(0.55)
         shell("uiautomator", "dump", "/sdcard/window.xml")
@@ -37,12 +51,12 @@ def hit(label, long=False):
             if label in (n.get("text"), n.get("content-desc")):
                 x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds")))
                 x, y = (x1+x2)//2, (y1+y2)//2
-                if long:
-                    shell("input", "swipe", x, y, x, y, 680)
-                else:
-                    shell("input", "tap", x, y)
+                controls[label] = x, y
+                print(label, x, y, flush=True)
+                tap(x, y, long)
                 return
     snap("unexpected")
+    print([n.get("text") or n.get("content-desc") for n in root.iter("node")], flush=True)
     raise RuntimeError("Missing control: " + label)
 
 
@@ -140,6 +154,7 @@ shell("am","force-stop",app)
 record = subprocess.Popen(["adb","shell","screenrecord","--bit-rate","6000000",
                            "--time-limit","55","/sdcard/demo.mp4"])
 time.sleep(.6)
+replay = True
 tour(True)
 shell("pkill","-2","screenrecord")
 record.wait(timeout=60)
