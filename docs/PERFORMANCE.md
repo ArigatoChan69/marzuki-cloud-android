@@ -2,6 +2,10 @@
 
 ## Distributed APK
 
+![Signed package size by component](../assets/diagrams/apk-size.svg)
+
+The chart groups stored ZIP entry lengths by path. The native library includes Rust and bundled native dependencies. DEX is Android bytecode. Assets include the typefaces, artwork, notices and baseline profiles. Other covers resources, the manifest, signatures, alignment and ZIP overhead.
+
 | Measurement | Result |
 | --- | --- |
 | ARM64 APK, R8 release, version code 2 | 4,744,390 bytes (4.52 MiB) |

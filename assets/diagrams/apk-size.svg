@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="332" viewBox="0 0 1000 332" font-family="system-ui, sans-serif" fill="#fffaed">
+<title>Signed APK size in bytes</title>
+<rect width="1000" height="332" rx="26" fill="#18242b"/>
+<text x="48" y="63" font-size="33" font-weight="600">APK contents</text>
+<text x="949" y="63" font-size="32" text-anchor="end">4,744,390 bytes</text>
+<rect x="49.0" y="105" width="653.5" height="52" fill="#91f5fc" rx="5"/>
+<circle cx="60" cy="208" r="10" fill="#91f5fc"/>
+<text x="90" y="218" font-size="29">Native library</text>
+<text x="455" y="218" font-size="29" text-anchor="end">3,460,664</text>
+<rect x="705.5" y="105" width="148.1" height="52" fill="#ffeed2" rx="5"/>
+<circle cx="528" cy="208" r="10" fill="#ffeed2"/>
+<text x="558" y="218" font-size="29">DEX bytecode</text>
+<text x="923" y="218" font-size="29" text-anchor="end">796,440</text>
+<rect x="856.6" y="105" width="50.8" height="52" fill="#aab4e2" rx="5"/>
+<circle cx="60" cy="274" r="10" fill="#aab4e2"/>
+<text x="90" y="284" font-size="29">Assets</text>
+<text x="455" y="284" font-size="29" text-anchor="end">283,589</text>
+<rect x="910.4" y="105" width="35.6" height="52" fill="#829aa5" rx="5"/>
+<circle cx="528" cy="274" r="10" fill="#829aa5"/>
+<text x="558" y="284" font-size="29">Other</text>
+<text x="923" y="284" font-size="29" text-anchor="end">203,697</text>
+</svg>

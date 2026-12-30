@@ -55,3 +55,4 @@ token.json
 *.tar.gz
 .gradle-cache/
 .kotlin/
+/payload.bin
